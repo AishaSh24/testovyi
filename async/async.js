@@ -133,13 +133,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (CLEAR_ALL_USERS_BTN){
     CLEAR_ALL_USERS_BTN.addEventListener('click', handleClearAllUsers);
-  } else {
-    console.warn("Кнопка "Очистить все карточки" не найдена!");
   }
+
   if (GET_ALL_USERS_BTN) {
       GET_ALL_USERS_BTN.addEventListener('click', handleGetUserCards);
-  } else {
-    console.warn("Кнопка "Получить всех пользователей" не найдена!");
   }
 
   loadUsers();
