@@ -3,23 +3,39 @@ const GET_ALL_USERS_BTN = document.getElementById('getAllUsersBtn');
 const CLEAR_ALL_USERS_BTN = document.getElementById('clearAllUsersBtn');
 const LOCAL_STORAGE_KEY = 'usersData';
 
+
 function displayMessage(message, isError = false) {
   APP_CONTAINER.innerHTML = `<p class ="message ${isError ? 'error-message' : ''}">${message}</p>`;
 }
 
 
-function saveToLocalStorage(users) {
-  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(users));
+function saveToLocalStorage(usersData) {
+  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(usersData));
 }
 
 
 function getUsersFromLocalStorage() {
-  const data = localStorage.getItem(LOCAL_STORAGE_KEY);
-  return data ? JSON.parse(data) : null;
+  const usersJSON = localStorage.getItem(LOCAL_STORAGE_KEY);
+
+  if (usersJSON === null || usersJSON === "") {
+    return [];
+  }
+  try { 
+    const users = JSON.parse(usersJSON);
+    if (Array.isArray(users)) {
+      return users;
+    } else {
+      console.warn("Данные в localStorage по ключу '" + LOCAL_STORAGE_KEY + "' не являются массивом. Возвращаем пустой массив.");
+      return [];
+    }
+    } catch (e) {
+      console.error("Ошибка парсинга JSON из localStorage:", e);
+    return [];
+  }
 }
 
 
-function renderUserCards(users) {
+function renderUserCards(usersData) {
   APP_CONTAINER.innerHTML = '';
 
   if (!users || users.length === 0) {
@@ -37,11 +53,13 @@ function renderUserCards(users) {
     <p><strong>Email:</strong> ${user.email}</p>
     <p><strong>Возраст:</strong> ${user.age}</p>
     ${user.city ? `<p><strong>Город:</strong> ${user.city}</p>` : ''}
-    <button class="delete-card-btn" data-id="${user.id}">x<button>
-    `
+    <button class="delete-card-btn" data-id="${user.id}">Удалить</button>
+    `;
 
     const deleteCardButton = userCard.querySelector('.delete-card-btn');
+    if (deleteCardButton) {
     deleteCardButton.addEventListener('click', () => handleDeleteSpecificUser(user.id));
+    }
 
     APP_CONTAINER.appendChild(userCard);
   });
@@ -77,14 +95,13 @@ async function loadUsers() {
     renderUserCards(data);
 
   } catch (error) {
-    //console.error("Ошибка при загрузке данных:", error);
     displayMessage(`Ошибка при загрузке данных: ${error.message}`, true);
   }
 }
 
 function handleGetUserCards() {
   const currentUsers = getUsersFromLocalStorage();
-  if (currentUsers && APP_CONTAINER.children.lenght === currentUsers.lenght) {
+  if (currentUsers && APP_CONTAINER.children.length === currentUsers.length) {
     displayMessage("Все пользователи уже отображены.", false);
     setTimeout(() => renderUserCards(currentUsers), 2000);
     return;
@@ -94,10 +111,11 @@ function handleGetUserCards() {
 
 function handleDeleteSpecificUser(userId) {
   let currentUsers = getUsersFromLocalStorage();
-  if (!currentUsers) {
+  if (!currentUsers || currentUsers.length === 0) {
     displayMessage("Нет пользователей для удаления.");
     return;
   }
+
 
   const updateUsers = currentUsers.filter(user => user.id !== userId);
   saveToLocalStorage(updateUsers);
@@ -105,10 +123,25 @@ function handleDeleteSpecificUser(userId) {
   console.log(`Пользователь с ID ${userId} удален.`);
 }
 
+function handleClearAllUsers() {
+  localStorage.removeItem(LOCAL_STORAGE_KEY);
+    renderUserCards([]);
+    displayMessage("Все пользователи удалены.");
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 
-  GET_ALL_USERS_BTN.addEventListener('click', handleGetUserCards);
-  
+  if (CLEAR_ALL_USERS_BTN){
+    CLEAR_ALL_USERS_BTN.addEventListener('click', handleClearAllUsers);
+  } else {
+    console.warn("Кнопка "Очистить все карточки" не найдена!");
+  }
+  if (GET_ALL_USERS_BTN) {
+      GET_ALL_USERS_BTN.addEventListener('click', handleGetUserCards);
+  } else {
+    console.warn("Кнопка "Получить всех пользователей" не найдена!");
+  }
+
   loadUsers();
 });
 
