@@ -5,14 +5,14 @@ body {
   align-items: center;
   min-height: 100vh;
   margin: 0;
-  background-color: #4eebf3;
+  background-color: #85e0e5;
   color: #333;
   padding: 20px;
   box-sizing: border-box;
 }
 
 h1 {
-  color: #095bae;
+  color: #23384d;
   margin-bottom: 20px;
   display: flex;
 }
@@ -29,19 +29,19 @@ button {
   cursor: pointer;
   border: none;
   border-radius: 5px;
-  background-color: #3498db;
-  color: rgb(24, 201, 228);
+  background-color: #6dd6e3;
+  color: rgb(19, 21, 21);
   transition: background-color 0.2s ease;
 }
 
 button:hover {
-  background-color: #2980b9;
+  background-color: #29aab9;
 }
 
 #app-container {
   width: 90%;
   max-width: 800px;
-  background-color: white;
+  background-color: rgb(173, 234, 222);
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
