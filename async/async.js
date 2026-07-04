@@ -35,7 +35,7 @@ function getUsersFromLocalStorage() {
 }
 
 
-function renderUserCards(usersData) {
+function renderUserCards(users) {
   APP_CONTAINER.innerHTML = '';
 
   if (!users || users.length === 0) {

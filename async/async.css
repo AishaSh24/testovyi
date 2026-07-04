@@ -5,7 +5,7 @@ body {
   align-items: center;
   min-height: 100vh;
   margin: 0;
-  background-color: #f4f4f4;
+  background-color: #4eebf3;
   color: #333;
   padding: 20px;
   box-sizing: border-box;
@@ -29,7 +29,7 @@ button {
   border: none;
   border-radius: 5px;
   background-color: #3498db;
-  color: white;
+  color: rgb(24, 201, 228);
   transition: background-color 0.2s ease;
 }
 
@@ -79,7 +79,7 @@ button:hover {
   top: 10px;
   right: 10px;
   background-color: #e74c3c;
-  color: white;
+  color: rgb(106, 221, 236);
   border: none;
   border-radius: 50%;
   width: 25px;
@@ -93,24 +93,24 @@ button:hover {
 }
 
 .delete-card-btn:hover {
-  background-color: #c0392b;
+  background-color: #1fc59e;
 }
 
 .message {
   font-size: 1.2em;
-  color: #555;
+  color: #341cce;
 }
 
 .error-message {
-  color: #e74c3c;
+  color: #ea1d07;
   font-weight: bold;
 }
 
 .home-button {
   display: inline-block;
   padding: 10px 20px;
-  background-color: #4caf50;
-  color: #333;
+  background-color: #0e8c7b;
+  color: #110101;
   text-decoration: none;
   border-radius: 5px;
   font-family: sans-serif, Arial, Helvetica;
@@ -118,5 +118,5 @@ button:hover {
 }
 
 .home-button:hover {
-  background-color: #45a049;
+  background-color: #45a08c;
 }
