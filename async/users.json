@@ -1,5 +1,4 @@
-{
-  "users":[
+[
     {
       "id":1,
       "name": "Иван",
@@ -39,5 +38,5 @@
       "email": "velejanvit@gmail.com", 
       "age": "52"
     }
-  ]
-}
+]
+

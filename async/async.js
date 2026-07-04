@@ -100,12 +100,6 @@ async function loadUsers() {
 }
 
 function handleGetUserCards() {
-  const currentUsers = getUsersFromLocalStorage();
-  if (currentUsers && APP_CONTAINER.children.length === currentUsers.length) {
-    displayMessage("Все пользователи уже отображены.", false);
-    setTimeout(() => renderUserCards(currentUsers), 2000);
-    return;
-  }
   loadUsers();
 }
 
@@ -117,9 +111,9 @@ function handleDeleteSpecificUser(userId) {
   }
 
 
-  const updateUsers = currentUsers.filter(user => user.id !== userId);
-  saveToLocalStorage(updateUsers);
-  renderUserCards(updateUsers);
+  const updatedUsers = currentUsers.filter(user => user.id !== userId);
+  saveToLocalStorage(updatedUsers);
+  renderUserCards(updatedUsers);
   console.log(`Пользователь с ID ${userId} удален.`);
 }
 
